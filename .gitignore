@@ -1,4 +1,6 @@
 /build/
+/.cursor/
+/src/linux_framebuffer.egg-info/
 
 __pycache__
 
