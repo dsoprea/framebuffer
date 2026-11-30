@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linux-framebuffer"
+version = "0.1.0"
+description = "Framebuffer image encoding and display with a pluggable backend"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "Pillow>=10.0",
+    "numpy>=1.24",
+]
+
+[project.scripts]
+fb_test = "framebuffer.entrypoint.fb_test:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
