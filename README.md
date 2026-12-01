@@ -40,7 +40,7 @@ device.close()
 | `framebuffer.fb` | Pixel encoding (16/32 bpp), `clear`, `write_image`, `sync_geometry` |
 | `framebuffer.linux_backend` | Linux mmap backend (sysfs geometry, optional resize sync) |
 
-EXIF handling, letterboxing, slideshow footer gutters, and `display_image` live in the sibling **loadframebuffer** package (`lfb`).
+EXIF handling, letterboxing, slideshow footer gutters, and `display_image` live in the sibling **loadframebuffer** package (`fbk`).
 
 ## fb_test
 
