@@ -62,8 +62,15 @@ class LinuxFramebufferBackend:
 
     def write_frame(self, data: bytes) -> None:
         """Write raw pixel bytes for the full screen."""
-        self._mapped_frame.seek(0)
-        self._mapped_frame.write(data)
+        expected_byte_length = \
+            self._width * self._height * self._bits_per_pixel // 8
+        if len(data) != expected_byte_length:
+            raise ValueError(
+                "frame data length {actual} does not match framebuffer "
+                "{expected}".format(
+                    actual=len(data),
+                    expected=expected_byte_length))
+        self._mapped_frame[:] = data
 
     def close(self) -> None:
         """Release mmap and the device file descriptor."""

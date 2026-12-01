@@ -24,5 +24,12 @@ class LibpyfbFramebufferBackend:
         return self._device.bpp
 
     def write_frame(self, data: bytes) -> None:
-        self._device.fb.seek(0)
-        self._device.fb.write(data)
+        expected_byte_length = \
+            self._device.screenx * self._device.screeny * self._device.bpp // 8
+        if len(data) != expected_byte_length:
+            raise ValueError(
+                "frame data length {actual} does not match framebuffer "
+                "{expected}".format(
+                    actual=len(data),
+                    expected=expected_byte_length))
+        self._device.fb[:] = data
