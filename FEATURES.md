@@ -9,6 +9,5 @@
 ## Library
 
 - Encode full-screen RGB PIL images to 16- or 32-bit framebuffer pixels and write them through an injected backend (`framebuffer.fb.Framebuffer`).
-- Linux mmap backend for `/dev/fb*` devices (`framebuffer.linux_backend.LinuxFramebufferBackend`).
-- libpyfb-backed adapter for Pi-oriented deployments (`framebuffer.adapter.LibpyfbFramebufferBackend`; vendored `framebuffer.external.raspberry_pi.libpyfb`).
+- Linux mmap backend for `/dev/fb*` devices (`framebuffer.linux_backend.LinuxFramebufferBackend`), including `sync_geometry()` when HDMI or kernel mode changes.
 - Test pattern builder (`framebuffer.test_pattern.build_test_pattern_image`).

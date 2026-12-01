@@ -43,6 +43,19 @@ class Framebuffer:
         data = self._encode(img)
         self._backend.write_frame(data)
 
+    def sync_geometry(self) -> bool:
+        """Re-read backend geometry when supported; return True if dimensions changed."""
+        sync = getattr(self._backend, "sync_geometry", None)
+        if sync is None:
+            return False
+
+        return bool(sync())
+
+    def close(self) -> None:
+        close = getattr(self._backend, "close", None)
+        if close is not None:
+            close()
+
     def clear(self) -> None:
         # Fill the framebuffer with black using the same encoding path as display_image.
         blank = PIL.Image.new("RGB", (self.width, self.height), (0, 0, 0))
