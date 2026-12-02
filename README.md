@@ -35,6 +35,18 @@ device.clear()
 device.close()
 ```
 
+## Kiosk / fbcon (same VT as `/dev/fb0`)
+
+Mmap writes do not stop the kernel from repainting the text console on that VT. Long-running programs must disable VT blanking, avoid stdout/stderr on the interactive console, and redraw periodically. The sibling **loadframebuffer** package (`fbk`) documents this in **TRICKY_BUGS.md** and supplies `fbk.framebuffer.kiosk`, `fbk.console.keepalive`, and `fbk.console.stderr`.
+
+At startup you can verify the install exposes resize and cleanup:
+
+```python
+import framebuffer.fb
+
+framebuffer.fb.require_framebuffer_api(device, "sync_geometry", "close")
+```
+
 | Module | Role |
 |---|---|
 | `framebuffer.fb` | Pixel encoding (16/32 bpp), `clear`, `write_image`, `sync_geometry` |

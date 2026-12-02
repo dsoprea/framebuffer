@@ -99,5 +99,22 @@ class TestClear(unittest.TestCase):
         self.assertEqual(len(written), 5 * 2 * 2)
 
 
+class TestRequireFramebufferApi(unittest.TestCase):
+    def test_raises_when_methods_missing(self):
+        class StaleFramebuffer:
+            pass
+
+        with self.assertRaises(RuntimeError) as context:
+            framebuffer.fb.require_framebuffer_api(
+                StaleFramebuffer(),
+                "sync_geometry",
+                "close")
+        self.assertIn("sync_geometry", str(context.exception))
+
+    def test_passes_when_methods_present(self):
+        fb = framebuffer.fb.Framebuffer(unittest.mock.MagicMock())
+        framebuffer.fb.require_framebuffer_api(fb, "clear", "write_image")
+
+
 if __name__ == "__main__":
     unittest.main()

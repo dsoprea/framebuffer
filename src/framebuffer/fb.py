@@ -60,3 +60,20 @@ class Framebuffer:
         # Fill the framebuffer with black using the same encoding path as display_image.
         blank = PIL.Image.new("RGB", (self.width, self.height), (0, 0, 0))
         self.write_image(blank)
+
+
+def require_framebuffer_api(
+        framebuffer_device: Framebuffer,
+        *method_names: str) -> None:
+    """Raise RuntimeError when Framebuffer is missing expected methods (stale install)."""
+
+    missing = tuple(
+        name for name in method_names
+        if not hasattr(framebuffer_device, name))
+    if not missing:
+        return
+
+    raise RuntimeError(
+        "installed linux-framebuffer is outdated (missing "
+        + ", ".join(missing)
+        + "); reinstall vendor/framebuffer or: pip install -U -e vendor/framebuffer")
